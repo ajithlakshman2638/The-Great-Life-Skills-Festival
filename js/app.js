@@ -90,7 +90,7 @@
       var t = $('dlgText'); t.textContent = d.lines[line];
       t.classList.remove('is-new'); void t.offsetWidth; t.classList.add('is-new');
       $('dlgCount').textContent = d.lines.length > 1 ? (line + 1) + ' / ' + d.lines.length : '';
-      App.Voice.say(d.lines[line], d.who);
+      App.Voice.say(step.id + '_' + (line + 1));
     }
     show();
     return {
@@ -114,7 +114,7 @@
           '<em>' + (st === 'done' ? '✔ ' + esc(z.badge) + ' collected' : st === 'next' ? 'Tap to enter' : 'Locked') + '</em></span></button>';
       }).join('') + '</div>';
     stage.querySelector('[data-enter]').addEventListener('click', function () { Nav.go(+1); });
-    App.Voice.say(step.zone === 1 ? 'Here is the festival map. Tap Discovery Park to begin.' : 'A new zone is open: ' + zone.name + '.');
+    App.Voice.say('map_' + step.zone);
     return { cta: function () { return { label: 'Enter ' + zone.name, go: true }; } };
   };
 
@@ -130,7 +130,7 @@
           '<button type="button" class="talk__play" id="btnReplay" aria-label="Hear it again" data-tip="Hear it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>' +
         '</div></div>' +
       '<div class="play"><div class="play__in" id="play"></div></div></div>';
-    function speak() { App.Voice.say(m.say + ' ... ' + m.ask, m.char); }
+    function speak() { App.Voice.say('mission_' + (step.q < 9 ? '0' : '') + (step.q + 1)); }
     $('btnReplay').addEventListener('click', function () { var s = App.State.get(); if (s.muted) return; speak(); });
     var api = {
       get: function () { return App.State.answer(q.qid); },
@@ -161,7 +161,7 @@
       '<p class="badge-scr__p">You completed all six missions with ' + z.chars.map(function (c) { return App.CHARS[c].name; }).join(' and ') + '. ' +
       (z.n < 3 ? 'The next festival zone is now open!' : 'All three zones are complete!') + '</p></div>';
     renderBadges(); App.Sound.play('badge'); App.confetti(stage.firstChild, 70);
-    App.Voice.say('Congratulations! You have unlocked the ' + z.badge + '!');
+    App.Voice.say('badge_' + z.n);
     return { cta: function () { return { label: z.n < 3 ? 'Back to Festival Map' : 'Start the Celebration', go: true }; } };
   };
 
@@ -196,7 +196,7 @@
       }).join('') + '<p class="rep-mode">Result sent · mode: ' + App.LMS.mode() + '</p><button type="button" class="btn btn--ghost btn--sm" id="btnPayload">View result data</button></div>' +
       '</div>';
     $('btnPayload').addEventListener('click', function () { $('payloadView').textContent = JSON.stringify(r.payload, null, 2); openModal('modalPayload'); });
-    App.Voice.say('Here is your Captain’s report. You earned ' + r.totalRankPoints + ' rank points.');
+    App.Voice.say('report');
     return { cta: function () { return { label: 'Play Again', restart: true }; } };
   };
 
@@ -275,7 +275,7 @@
 
   var restartArmed = false, restartTimer = null;
   function initTools() {
-    $('btnSound').addEventListener('click', function () { var s = App.State.get(); s.muted = !s.muted; if (s.muted) App.Voice.stop(); paintSound(); App.Sound.play('tap'); });
+    $('btnSound').addEventListener('click', function () { var s = App.State.get(); s.muted = !s.muted; if (s.muted) App.Voice.stop(); App.BGM.sync(); paintSound(); App.Sound.play('tap'); });
     $('btnHelp').addEventListener('click', function () { openModal('modalHelp'); });
     $('btnRestart').addEventListener('click', function () {
       var b = $('btnRestart');
@@ -338,6 +338,7 @@
     btnNext.addEventListener('click', function () { if (btnNext._busy) return; btnNext._busy = true; setTimeout(function () { btnNext._busy = false; }, 350); Nav.next(); });
     btnBack.addEventListener('click', function () { Nav.back(); });
     initTools(); initTips();
+    App.BGM.start();
     logoIntro(function () { Nav.mount(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

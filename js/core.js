@@ -220,39 +220,94 @@
     };
   })();
 
-  /* ---------- voice-over (browser speech; text is also always on screen) ---------- */
-  /* Each character has a gender, pitch and rate in App.CHARS (story.js).
-     Browsers do not report a voice's gender, so it is matched by known voice names.
-     If the device has no voice of that gender, the pitch is shifted instead. */
-  App.Voice = (function () {
-    var ok = 'speechSynthesis' in window;
-    var NAMES = {
-      female: /\bfemale\b|heera|neerja|zira|kalpana|swara|aria|jenny|hazel|susan|libby|sonia|catherine|veena|samantha|karen|moira|tessa|fiona|victoria|google us english/i,
-      male: /\bmale\b|ravi|prabhat|david|mark|george|guy|ryan|james|rishi|daniel|alex|fred|oliver|thomas/i
-    };
-    if (ok) speechSynthesis.getVoices(); // starts loading the voice list
-    /* same-gender English voice: Indian first, then British, then any */
-    function pick(gender) {
-      var en = speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-      function best(list) {
-        return list.find(function (v) { return /en[-_]IN/i.test(v.lang); }) || list.find(function (v) { return /en[-_]GB/i.test(v.lang); }) || list[0] || null;
+  /* ---------- background music (looped BGM.mp3) ---------- */
+  App.BGM = (function () {
+    var audio = null, unlocked = false, listening = false;
+    function getAudio() {
+      if (audio) return audio;
+      audio = new Audio('BGM.mp3');
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0.9;
+      return audio;
+    }
+    function bindUnlock() {
+      if (unlocked || listening) return;
+      listening = true;
+      function onGesture() {
+        listening = false;
+        document.removeEventListener('pointerdown', onGesture, true);
+        document.removeEventListener('keydown', onGesture, true);
+        ensure();
       }
-      var match = best(en.filter(function (v) { return NAMES[gender].test(v.name); }));
-      return { voice: match || best(en), matched: !!match };
+      document.addEventListener('pointerdown', onGesture, true);
+      document.addEventListener('keydown', onGesture, true);
+    }
+    function ensure() {
+      var a = getAudio();
+      a.muted = state.muted;
+      if (state.muted) return;
+      if (!a.paused) { unlocked = true; return; }
+      try {
+        var p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () { unlocked = true; }).catch(function () { bindUnlock(); });
+        } else {
+          unlocked = true;
+        }
+      } catch (e) { bindUnlock(); }
     }
     return {
-      pick: pick,
-      /* who = key in App.CHARS; the Principal narrates when it is left out */
-      say: function (text, who) {
-        if (!ok || state.muted || !text) return;
-        speechSynthesis.cancel();
-        var c = App.CHARS[who] || App.CHARS.principal, p = pick(c.gender);
-        var u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g, ''));
-        if (p.voice) { u.voice = p.voice; u.lang = p.voice.lang; }
-        u.rate = c.rate; u.pitch = p.matched ? c.pitch : c.pitch + (c.gender === 'female' ? 0.4 : -0.35);
-        speechSynthesis.speak(u);
-      },
-      stop: function () { if (ok) speechSynthesis.cancel(); }
+      start: ensure,
+      sync: function () {
+        var a = getAudio();
+        a.muted = state.muted;
+        if (state.muted) { if (!a.paused) a.pause(); }
+        else ensure();
+      }
+    };
+  })();
+
+  /* ---------- voice-over (pre-recorded audio clips; text is also always on screen) ---------- */
+  App.Voice = (function () {
+    var audio = new Audio(), pending = null, listening = false;
+    audio.preload = 'auto';
+    function bindUnlock() {
+      if (listening) return;
+      listening = true;
+      function onGesture() {
+        listening = false;
+        document.removeEventListener('pointerdown', onGesture, true);
+        document.removeEventListener('keydown', onGesture, true);
+        if (pending && !state.muted) playClip(pending);
+      }
+      document.addEventListener('pointerdown', onGesture, true);
+      document.addEventListener('keydown', onGesture, true);
+    }
+    function playClip(clipId) {
+      if (state.muted || !clipId) return;
+      var src = 'Assets/Audio/VO/' + clipId + '.mp3';
+      pending = null;
+      try {
+        audio.pause();
+        if (audio.getAttribute('data-clip') !== clipId) {
+          audio.src = src;
+          audio.setAttribute('data-clip', clipId);
+        }
+        audio.currentTime = 0;
+        var p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          /* queue only when the browser blocked sound; a skipped clip (AbortError) must not replay later */
+          p.catch(function (e) { if (e && e.name === 'NotAllowedError') { pending = clipId; bindUnlock(); } });
+        }
+      } catch (e) { pending = clipId; bindUnlock(); }
+    }
+    return {
+      say: function (clipId) { playClip(clipId); },
+      stop: function () {
+        pending = null;
+        try { audio.pause(); audio.currentTime = 0; } catch (e) { /* ignore */ }
+      }
     };
   })();
 
