@@ -212,6 +212,7 @@
       play: function (k) {
         if (k === 'tap') tone(660, 0.08, 'triangle', 0.08);
         else if (k === 'place') { tone(523, 0.09, 'triangle', 0.1); tone(784, 0.12, 'triangle', 0.08, 0.06); }
+        else if (k === 'shutter') { tone(1900, 0.03, 'square', 0.05); tone(950, 0.05, 'square', 0.05, 0.08); tone(784, 0.14, 'triangle', 0.07, 0.16); }
         else if (k === 'lock') { tone(392, 0.1, 'square', 0.05); tone(587, 0.16, 'triangle', 0.09, 0.07); }
         else if (k === 'badge') [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.28, 'triangle', 0.1, i * 0.11); });
         else if (k === 'whoosh') tone(300, 0.18, 'sawtooth', 0.03);

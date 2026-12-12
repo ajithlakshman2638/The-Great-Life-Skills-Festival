@@ -32,7 +32,7 @@
       onTapItem: function (id) { choose(+id); return true; },
       onDrop: function (id) { choose(+id); }
     });
-    function choose(oi) { App.Sound.play('place'); api.set([oi]); render(); }
+    function choose(oi) { App.Sound.play(cfg.sound || 'place'); api.set([oi]); render(); if (cfg.onPick) cfg.onPick(oi); }
     render();
   }
 
@@ -116,11 +116,22 @@
   /* Q1 Skill Lens */
   M[0] = function (play, q, api) {
     var lens = ['lens_observation.png', 'lens_speed.png', 'lens_memory.png'];
+    /* one flash per pick, for every option alike; never more than about 2 a second */
+    var lastFlash = 0;
+    function flash() {
+      var now = Date.now(), cam = play.querySelector('.camera');
+      if (!cam || now - lastFlash < 450) return;
+      lastFlash = now;
+      cam.classList.add('is-flash');
+      var light = App.el('div', 'flash-light'); light.setAttribute('aria-hidden', 'true');
+      play.querySelector('.m').appendChild(light);
+      setTimeout(function () { cam.classList.remove('is-flash'); light.remove(); }, 800);
+    }
     single(play, q, api, {
-      cls: 'lens',
+      cls: 'lens', sound: 'shutter', onPick: flash,
       target: function (sel) {
         return '<div class="camera">' +
-          '<div class="camera__top"></div><div class="camera__body"><div class="camera__flash"></div>' +
+          '<div class="camera__top"></div><div class="camera__body"><div class="camera__flash"><i></i></div>' +
           '<div class="camera__mount' + (sel != null ? ' is-on is-new' : '') + '">' + (sel != null ? img('Objects/' + lens[sel], '') : '<span>Lens<br>slot</span>') + '</div></div>' +
           '<p class="target-cap">' + (sel != null ? 'Equipped: <b>' + esc(q.options[sel]) + '</b>' : 'Tap a lens or drag it onto the camera') + '</p></div>';
       },
