@@ -1,6 +1,6 @@
 /* ==========================================================
    app.js – screens, navigation, header tools and floating actions
-   (Back/Reset + primary action float in the workspace; no footer).
+   (one primary action floats in the workspace; no footer, no Back or Reset).
    Game progression is separate from scoring: badges unlock on
    completion, never on correctness. Answers lock on each CTA.
    ========================================================== */
@@ -8,8 +8,8 @@
   'use strict';
   var App = window.App, esc = App.esc, img = App.img, icon = App.icon;
   var $ = function (id) { return document.getElementById(id); };
-  var host, titleEl, kickerEl, taskEl, btnBack, btnNext, btnNextLabel, workspace, appEl;
-  var view = null; // current screen controller: { cta(), back(), progress() }
+  var host, titleEl, kickerEl, taskEl, btnNext, btnNextLabel, workspace, appEl;
+  var view = null; // current screen controller: { cta(), progress() }
   var line = 0;    // dialogue line index
 
   var BADGE_COL = { 1: ['#1f9d8b', '#127566'], 2: ['#e0603a', '#b04322'], 3: ['#8a3fc4', '#6a2a9c'] };
@@ -83,7 +83,7 @@
     workspace.classList.add('is-full');
     setTitle(step.id === 'finale' ? 'The Grand Celebration' : step.id === 'opening' ? 'The Captain’s Invitation' : who.place || 'Festival', step.zone ? 'Zone ' + step.zone : '');
     stage.innerHTML = '<div class="dlg" style="background-image:url(' + App.IMG + scene + ')">' +
-      img(who.img, who.name, 'dlg__char') +
+      img(d.happy && who.happy || who.img, who.name, 'dlg__char') +
       '<div class="dlg__bubble"><p class="dlg__name">' + esc(who.name) + '</p><p class="dlg__text" id="dlgText"></p><p class="dlg__count" id="dlgCount"></p></div></div>';
     if (step.id === 'finale') App.confetti(stage.firstChild, 80);
     function show() {
@@ -94,8 +94,7 @@
     }
     show();
     return {
-      cta: function () { return { label: line < d.lines.length - 1 ? 'Next' : (step.id === 'finale' ? 'See the Trophy' : 'Continue'), go: line >= d.lines.length - 1, act: function () { line++; show(); Nav.refresh(); } }; },
-      back: function () { return line > 0 ? function () { line--; show(); Nav.refresh(); } : null; }
+      cta: function () { return { label: line < d.lines.length - 1 ? 'Next' : (step.id === 'finale' ? 'See the Trophy' : 'Continue'), go: line >= d.lines.length - 1, act: function () { line++; show(); Nav.refresh(); } }; }
     };
   };
 
@@ -110,7 +109,7 @@
         return '<button type="button" class="zpin zpin--' + st + '" style="left:' + z.x + '%;top:' + z.y + '%" ' + (st === 'next' ? 'data-enter' : 'disabled') + ' aria-label="Zone ' + z.n + ': ' + esc(z.name) + ' – ' + st + '">' +
           '<span class="zpin__badge">' + App.badgeSvg(z.n, st === 'done', 64) + (st === 'locked' ? '<span class="zpin__lock">' + icon('lock') + '</span>' : '') + '</span>' +
           '<span class="zpin__card"><small>Zone ' + z.n + ' · ' + esc(z.place) + '</small><b>' + esc(z.name) + '</b>' +
-          '<span class="zpin__chars">' + z.chars.map(function (c) { return img(App.CHARS[c].img, App.CHARS[c].name); }).join('') + '</span>' +
+          '<span class="zpin__chars">' + z.chars.map(function (c) { var ch = App.CHARS[c]; return img(st === 'done' && ch.happy || ch.img, ch.name); }).join('') + '</span>' +
           '<em>' + (st === 'done' ? '✔ ' + esc(z.badge) + ' collected' : st === 'next' ? 'Tap to enter' : 'Locked') + '</em></span></button>';
       }).join('') + '</div>';
     stage.querySelector('[data-enter]').addEventListener('click', function () { Nav.go(+1); });
@@ -141,11 +140,6 @@
     return {
       cta: function () {
         return { label: m.cta, go: true, enabled: App.isValid(q, api.get()), lock: q.qid };
-      },
-      reset: function () {
-        if (api.get() == null) return;
-        App.State.setAnswer(q.qid, undefined); delete App.State.get().answers[q.qid];
-        Nav.mount();
       }
     };
   };
@@ -227,14 +221,6 @@
         btnNext.disabled = c.enabled === false;
         btnNext.classList.toggle('is-ready', c.enabled !== false);
       }
-      var step = App.FLOW[App.State.get().step];
-      if (step.type === 'mission') {
-        btnBack.hidden = false; $('btnBackLabel').textContent = 'Reset task'; btnBack.querySelector('svg').innerHTML = '<path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4 3.5v4.8h4.8"/>';
-        btnBack.disabled = App.State.answer(window.CONTENT.questions[step.q].qid) == null;
-      } else {
-        var b = view && view.back ? view.back() : null;
-        btnBack.hidden = !b; $('btnBackLabel').textContent = 'Back'; btnBack.querySelector('svg').innerHTML = '<path d="M15 5l-7 7 7 7"/>'; btnBack.disabled = false;
-      }
       renderBadges();
     },
     next: function () {
@@ -249,11 +235,6 @@
         App.LMS.submit(App.evaluate());
       }
       this.go(+1);
-    },
-    back: function () {
-      var step = App.FLOW[App.State.get().step];
-      if (step.type === 'mission') { if (view.reset) view.reset(); return; }
-      var b = view && view.back ? view.back() : null; if (b) b();
     }
   };
   App.Nav = Nav;
@@ -331,12 +312,11 @@
 
   function boot() {
     host = $('stageHost'); titleEl = $('stageTitle'); kickerEl = $('stageKicker'); taskEl = $('taskText');
-    btnBack = $('btnBack'); btnNext = $('btnNext'); btnNextLabel = $('btnNextLabel'); workspace = $('workspace'); appEl = $('app');
+    btnNext = $('btnNext'); btnNextLabel = $('btnNextLabel'); workspace = $('workspace'); appEl = $('app');
     App.fit(); window.addEventListener('resize', App.fit);
     document.addEventListener('dragstart', function (e) { e.preventDefault(); });
     App.LMS.init();
     btnNext.addEventListener('click', function () { if (btnNext._busy) return; btnNext._busy = true; setTimeout(function () { btnNext._busy = false; }, 350); Nav.next(); });
-    btnBack.addEventListener('click', function () { Nav.back(); });
     initTools(); initTips();
     App.BGM.start();
     logoIntro(function () { Nav.mount(); });

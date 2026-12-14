@@ -10,10 +10,10 @@
   App.CHARS = {
     principal: { name: 'Principal', gender: 'female', pitch: 0.95, rate: 0.93, img: 'Characters/principal.png', scene: 'Scenes/festival_entrance.jpg' },
     parker: { name: 'Parker', gender: 'female', pitch: 1.2, rate: 1.0, img: 'Characters/parker.png', scene: 'Scenes/discovery_park.jpg', place: 'Discovery Park' },
-    noah:   { name: 'Noah', gender: 'male', pitch: 1.15, rate: 1.0,   img: 'Characters/noah.png',   scene: 'Scenes/wellness_centre.jpg', place: 'Wellness Centre' },
+    noah:   { name: 'Noah', gender: 'male', pitch: 1.15, rate: 1.0,   img: 'Characters/noah.png', happy: 'Characters/noah_happy.png',   scene: 'Scenes/wellness_centre.jpg', place: 'Wellness Centre' },
     ayaan:  { name: 'Ayaan', gender: 'male', pitch: 1.05, rate: 0.96,  img: 'Characters/ayaan.png',  scene: 'Scenes/media_centre.jpg', place: 'Media Centre' },
-    ray:    { name: 'Ray', gender: 'male', pitch: 1.25, rate: 1.03,    img: 'Characters/ray.png',    scene: 'Scenes/auditorium.jpg', place: 'Auditorium' },
-    misha:  { name: 'Misha', gender: 'female', pitch: 1.1, rate: 1.02,  img: 'Characters/misha.png',  scene: 'Scenes/drama_studio.jpg', place: 'Drama Studio' },
+    ray:    { name: 'Ray', gender: 'male', pitch: 1.25, rate: 1.03,    img: 'Characters/ray.png', happy: 'Characters/ray_happy.png',    scene: 'Scenes/auditorium.jpg', place: 'Auditorium' },
+    misha:  { name: 'Misha', gender: 'female', pitch: 1.1, rate: 1.02,  img: 'Characters/misha.png', happy: 'Characters/misha_happy.png',  scene: 'Scenes/drama_studio.jpg', place: 'Drama Studio' },
     hannah: { name: 'Hannah', gender: 'female', pitch: 1.28, rate: 0.97, img: 'Characters/hannah.png', scene: 'Scenes/learning_lab.jpg', place: 'Learning Lab' }
   };
 
@@ -57,13 +57,13 @@
     parker_in: { who: 'parker', lines: ['Hi Captain! I love photographing butterflies and flowers.', 'Can you help me get ready for my photo exhibition?'] },
     parker_out: { who: 'parker', lines: ['Thanks, Captain! I’m off to set up my exhibition.'] },
     noah_in: { who: 'noah', lines: ['Hey Captain… we lost our match, and I snapped at my family.', 'Now I’m worried about my science presentation too.'] },
-    noah_out: { who: 'noah', lines: ['Thanks for helping me, Captain. Look, your map is lighting up!'] },
+    noah_out: { who: 'noah', happy: true, lines: ['Thanks for helping me, Captain. Look, your map is lighting up!'] },
     ayaan_in: { who: 'ayaan', lines: ['I’m making a health poster. This article says apples improve memory!', 'Thousands shared it. Let’s be detectives and check it!'] },
     ayaan_out: { who: 'ayaan', lines: ['Investigation complete! Oh, Ray needs you at the auditorium.'] },
     ray_in: { who: 'ray', lines: ['Captain! I have to give the festival’s opening speech.', 'I’ve never spoken to such a big crowd. Help me rehearse!'] },
-    ray_out: { who: 'ray', lines: ['Thanks, Captain! Rehearsal complete.'] },
+    ray_out: { who: 'ray', happy: true, lines: ['Thanks, Captain! Rehearsal complete.'] },
     misha_in: { who: 'misha', lines: ['Two teammates keep arguing over the script. The rest just stay quiet.', 'Our show is coming soon. Can you help?'] },
-    misha_out: { who: 'misha', lines: ['Thank you, Captain! Our team is ready to plan.'] },
+    misha_out: { who: 'misha', happy: true, lines: ['Thank you, Captain! Our team is ready to plan.'] },
     hannah_in: { who: 'hannah', lines: ['Hi Captain! I’m trying the Cornell Method for my history notes.', 'Can you help me put everything together?'] },
     hannah_out: { who: 'hannah', lines: ['We finished the last activity! Check your festival map!'] },
     finale: { who: 'principal', scene: 'Scenes/celebration.jpg', lines: [

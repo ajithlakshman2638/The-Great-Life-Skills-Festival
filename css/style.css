@@ -74,7 +74,6 @@ img{user-select:none;-webkit-user-drag:none}
 .actions .btn{pointer-events:auto;min-width:170px}
 .actions .btn[hidden]{display:none}
 .actions #btnNext{margin-left:auto;min-width:230px;min-height:54px;font-size:var(--fs-h3);box-shadow:0 4px 0 var(--brand-600),0 8px 22px rgba(35,0,90,.35)}
-.actions #btnBack{box-shadow:0 6px 16px rgba(35,0,90,.18)}
 .workspace:not(.is-full){padding-bottom:78px}
 .workspace.is-full .actions{bottom:18px;right:22px;left:22px}
 

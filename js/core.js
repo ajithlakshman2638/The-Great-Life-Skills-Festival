@@ -286,7 +286,7 @@
     }
     function playClip(clipId) {
       if (state.muted || !clipId) return;
-      var src = 'Assets/Audio/VO/' + clipId + '.mp3';
+      var src = 'Assets/Audio/VO/' + clipId + '.mp3?v=19'; // raise the number when clips are re-recorded
       pending = null;
       try {
         audio.pause();
