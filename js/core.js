@@ -270,8 +270,20 @@
 
   /* ---------- voice-over (pre-recorded audio clips; text is also always on screen) ---------- */
   App.Voice = (function () {
-    var audio = new Audio(), pending = null, listening = false;
+    var audio = new Audio(), pending = null, listening = false, watch = null;
     audio.preload = 'auto';
+    function unwatch() { if (watch) { clearInterval(watch); watch = null; } }
+    /* follow the clip: onProgress(0..1) while it plays, onDone() once at its end.
+       If the clip cannot load or stays stuck for 8 s, onDone() still runs so the learner is never trapped. */
+    function follow(onProgress, onDone) {
+      var last = -1, movedAt = Date.now();
+      watch = setInterval(function () {
+        var t = audio.currentTime, d = audio.duration;
+        if (t !== last || pending) { last = t; movedAt = Date.now(); }
+        if (audio.ended || audio.error || Date.now() - movedAt > 8000) { unwatch(); onProgress(1); onDone(); return; }
+        onProgress(d > 0 && isFinite(d) ? Math.min(1, t / d) : 0);
+      }, 100);
+    }
     function bindUnlock() {
       if (listening) return;
       listening = true;
@@ -279,14 +291,15 @@
         listening = false;
         document.removeEventListener('pointerdown', onGesture, true);
         document.removeEventListener('keydown', onGesture, true);
-        if (pending && !state.muted) playClip(pending);
+        if (pending) playClip(pending);
       }
       document.addEventListener('pointerdown', onGesture, true);
       document.addEventListener('keydown', onGesture, true);
     }
     function playClip(clipId) {
-      if (state.muted || !clipId) return;
-      var src = 'Assets/Audio/VO/' + clipId + '.mp3?v=19'; // raise the number when clips are re-recorded
+      if (!clipId) return;
+      audio.muted = state.muted; // a muted clip still runs, so the listening bar keeps its timing
+      var src = 'Assets/Audio/VO/' + clipId + '.mp3?v=20'; // raise the number when clips are re-recorded
       pending = null;
       try {
         audio.pause();
@@ -303,9 +316,10 @@
       } catch (e) { pending = clipId; bindUnlock(); }
     }
     return {
-      say: function (clipId) { playClip(clipId); },
+      say: function (clipId, onProgress, onDone) { unwatch(); playClip(clipId); if (onDone) follow(onProgress, onDone); },
+      sync: function () { audio.muted = state.muted; },
       stop: function () {
-        pending = null;
+        unwatch(); pending = null;
         try { audio.pause(); audio.currentTime = 0; } catch (e) { /* ignore */ }
       }
     };

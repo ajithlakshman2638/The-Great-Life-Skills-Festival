@@ -75,6 +75,13 @@ img{user-select:none;-webkit-user-drag:none}
 .actions .btn[hidden]{display:none}
 .actions #btnNext{margin-left:auto;min-width:230px;min-height:54px;font-size:var(--fs-h3);box-shadow:0 4px 0 var(--brand-600),0 8px 22px rgba(35,0,90,.35)}
 .workspace:not(.is-full){padding-bottom:78px}
+.listen{flex:1;min-height:58px;display:flex;align-items:center;gap:12px;padding:8px 18px 9px 14px;background:#fff;border:3px solid var(--brand);border-radius:var(--r-pill);box-shadow:0 8px 22px rgba(35,0,90,.35);color:var(--brand)}
+.listen svg{width:28px;height:28px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.listen svg .fill{fill:currentColor;stroke:none}
+.listen__t{flex:1;min-width:0;display:flex;align-items:center;gap:18px}
+.listen__t b{display:block;font-family:var(--font-head);font-size:var(--fs-h3);line-height:1.2;flex-shrink:0}
+.listen__track{flex:1;height:16px;border-radius:var(--r-pill);background:var(--brand-100);overflow:hidden}
+.listen__track i{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent);transition:width .12s linear}
 .workspace.is-full .actions{bottom:18px;right:22px;left:22px}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

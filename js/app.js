@@ -129,17 +129,26 @@
           '<button type="button" class="talk__play" id="btnReplay" aria-label="Hear it again" data-tip="Hear it again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>' +
         '</div></div>' +
       '<div class="play"><div class="play__in" id="play"></div></div></div>';
-    function speak() { App.Voice.say('mission_' + (step.q < 9 ? '0' : '') + (step.q + 1)); }
-    $('btnReplay').addEventListener('click', function () { var s = App.State.get(); if (s.muted) return; speak(); });
+    var clip = 'mission_' + (step.q < 9 ? '0' : '') + (step.q + 1);
+    $('btnReplay').addEventListener('click', function () { if (!waiting && !App.State.get().muted) App.Voice.say(clip); });
     var api = {
       get: function () { return App.State.answer(q.qid); },
       set: function (v) { App.State.setAnswer(q.qid, v); Nav.refresh(); }
     };
     App.Missions[step.q]($('play'), q, api);
-    speak();
+
+    /* options stay visible but locked until the question voice-over has finished */
+    var waiting = true, playBox = $('play'), bar = $('listenFill');
+    playBox.inert = true; playBox.parentNode.classList.add('is-waiting'); $('btnReplay').disabled = true;
+    bar.style.width = '0%';
+    playBox.parentNode.addEventListener('pointerdown', function () { if (waiting) App.pop($('listenBar')); });
+    App.Voice.say(clip, function (p) { bar.style.width = (p * 100) + '%'; }, function () {
+      waiting = false; playBox.inert = false; playBox.parentNode.classList.remove('is-waiting'); $('btnReplay').disabled = false;
+      Nav.refresh();
+    });
     return {
       cta: function () {
-        return { label: m.cta, go: true, enabled: App.isValid(q, api.get()), lock: q.qid };
+        return { label: m.cta, go: true, enabled: !waiting && App.isValid(q, api.get()), lock: q.qid, waiting: waiting };
       }
     };
   };
@@ -215,7 +224,8 @@
     },
     refresh: function () {
       var c = view && view.cta ? view.cta() : null;
-      btnNext.hidden = !c;
+      btnNext.hidden = !c || !!c.waiting; // the listening bar takes the button's place while the question is read
+      $('listenBar').hidden = !(c && c.waiting);
       if (c) {
         btnNextLabel.textContent = c.label;
         btnNext.disabled = c.enabled === false;
@@ -256,7 +266,7 @@
 
   var restartArmed = false, restartTimer = null;
   function initTools() {
-    $('btnSound').addEventListener('click', function () { var s = App.State.get(); s.muted = !s.muted; if (s.muted) App.Voice.stop(); App.BGM.sync(); paintSound(); App.Sound.play('tap'); });
+    $('btnSound').addEventListener('click', function () { var s = App.State.get(); s.muted = !s.muted; App.Voice.sync(); App.BGM.sync(); paintSound(); App.Sound.play('tap'); });
     $('btnHelp').addEventListener('click', function () { openModal('modalHelp'); });
     $('btnRestart').addEventListener('click', function () {
       var b = $('btnRestart');
