@@ -299,7 +299,7 @@
     function playClip(clipId) {
       if (!clipId) return;
       audio.muted = state.muted; // a muted clip still runs, so the listening bar keeps its timing
-      var src = 'Assets/Audio/VO/' + clipId + '.mp3?v=20'; // raise the number when clips are re-recorded
+      var src = 'Assets/Audio/VO/' + clipId + '.mp3?v=21'; // raise the number when clips are re-recorded
       pending = null;
       try {
         audio.pause();

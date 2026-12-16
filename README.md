@@ -21,7 +21,7 @@ Open `index.html` through any static web server, for example `python -m http.ser
 ## Missions (question → task)
 | Zone | Q | Mission | Interaction |
 |---|---|---|---|
-| 1 Discover Yourself | 1 | Skill Lens | Fit 1 of 3 illustrated lenses on Parker's camera |
+| 1 Discover Yourself | 1 | Skill Lens | Fit 1 of 3 illustrated lenses on Payal's camera |
 | | 2 | Contest Journey | Place 4 tiles on stepping stones (sequence) |
 | | 3 | Pack Your Future | Pack 2 of 4 picture cards into a backpack (MRQ) |
 | | 4 | Emotion Signal | Switch on 1 dashboard signal light |

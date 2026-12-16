@@ -174,7 +174,7 @@
       cls: 'dash',
       target: function (sel) {
         return '<div class="dash"><div class="dash__screen">' +
-          '<div class="dash__gauge"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M15 100 A85 85 0 0 1 185 100" class="g-arc"/><line x1="100" y1="100" x2="100" y2="28" class="g-needle' + (sel != null ? ' is-on' : '') + '"/><circle cx="100" cy="100" r="9" class="g-hub"/></svg><span>Noah’s mood meter</span></div>' +
+          '<div class="dash__gauge"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M15 100 A85 85 0 0 1 185 100" class="g-arc"/><line x1="100" y1="100" x2="100" y2="28" class="g-needle' + (sel != null ? ' is-on' : '') + '"/><circle cx="100" cy="100" r="9" class="g-hub"/></svg><span>Rohan’s mood meter</span></div>' +
           '<div class="dash__read' + (sel != null ? ' is-new' : '') + '">' + (sel != null ? '<small>Signal switched on</small>' + esc(q.options[sel]) : '<small>No signal selected</small>Switch on one signal light below') + '</div>' +
           '</div></div>';
       },
@@ -191,7 +191,7 @@
       var sl = slots();
       var free = q.leftItems.map(function (_, li) { return li; }).filter(function (li) { return sl[li] == null; });
       play.innerHTML = '<div class="m m--well">' +
-        '<div class="well-pool' + (free.length ? '' : ' is-empty') + '" data-drop="pool"><span class="well-pool__who">Noah’s struggles</span>' +
+        '<div class="well-pool' + (free.length ? '' : ' is-empty') + '" data-drop="pool"><span class="well-pool__who">Rohan’s struggles</span>' +
           (free.length ? free.map(function (li) { return '<button type="button" class="thought" data-drag="' + li + '">' + esc(q.leftItems[li]) + '</button>'; }).join('') : '<p class="seq-pool__empty">Every struggle has a station. Tap one to move it back.</p>') +
         '</div>' +
         '<div class="stations">' + order.map(function (oi) {

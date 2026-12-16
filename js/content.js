@@ -2,6 +2,7 @@
    content.js – the signed-off L2 Life Skills EOS question bank.
    Copied verbatim from level_2_life_skills_eos_assessment_v2.html
    (qid, LO, Bloom, thinking level, options, answer keys, scoring).
+   Names Payal (L2LS09) and Rohan (L2LS10) follow the L2_LS content sheet.
    Do NOT edit wording or keys here without content QC.
    ========================================================== */
 window.CONTENT = {
@@ -50,8 +51,8 @@ window.CONTENT = {
       difficulty: "Easy",
       type: "mcq-single",
       lockOptionOrder: false,
-      scenario: "Parker loves photography and clicks pictures of plants and insects in her neighbourhood every weekend.",
-      stem: "Which skill is Parker most likely developing through her photography hobby?",
+      scenario: "Payal loves photography and clicks pictures of plants and insects in her neighbourhood every weekend.",
+      stem: "Which skill is Payal most likely developing through her photography hobby?",
       options: [
         "Observation and attention to detail",
         "Speed and physical coordination",
@@ -70,8 +71,8 @@ window.CONTENT = {
       difficulty: "Medium",
       type: "sequence",
       lockOptionOrder: false,
-      scenario: "Parker loves photography and clicks pictures of plants and insects in her neighbourhood every weekend.",
-      stem: "Arrange the steps Parker should follow to enter a nature photography contest in the correct order.",
+      scenario: "Payal loves photography and clicks pictures of plants and insects in her neighbourhood every weekend.",
+      stem: "Arrange the steps Payal should follow to enter a nature photography contest in the correct order.",
       options: [
         "Research what past contest winners focused on",
         "Keep shooting even when early photos don't look great",
@@ -92,8 +93,8 @@ window.CONTENT = {
       type: "mcq-multiple",
       requiredCount: 2,
       lockOptionOrder: false,
-      scenario: "Parker loves photography and clicks pictures of plants and insects in her neighbourhood every weekend.",
-      stem: "Which TWO actions would best help Parker use her photography to shape her future?",
+      scenario: "Payal loves photography and clicks pictures of plants and insects in her neighbourhood every weekend.",
+      stem: "Which TWO actions would best help Payal use her photography to shape her future?",
       options: [
         "Sharing her photos to connect with others",
         "Focusing on taking photos for fun",
@@ -115,8 +116,8 @@ window.CONTENT = {
       difficulty: "Easy",
       type: "mcq-single",
       lockOptionOrder: false,
-      scenario: "Noah has been struggling with mood swings after losing a football match and is worried about an upcoming science presentation.",
-      stem: "What does Noah snapping at his family after the match tell him about his emotional fitness?",
+      scenario: "Rohan has been struggling with mood swings after losing a football match and is worried about an upcoming science presentation.",
+      stem: "What does Rohan snapping at his family after the match tell him about his emotional fitness?",
       options: [
         "His feelings are a sign of weakness that he should overcome.",
         "His body is signalling that his feelings require his attention.",
@@ -135,8 +136,8 @@ window.CONTENT = {
       difficulty: "Medium",
       type: "match-pairs",
       lockOptionOrder: false,
-      scenario: "Noah has been struggling with mood swings after losing a football match and is worried about an upcoming science presentation.",
-      stem: "Drag each of Noah's struggles to the coping strategy that fits best.",
+      scenario: "Rohan has been struggling with mood swings after losing a football match and is worried about an upcoming science presentation.",
+      stem: "Drag each of Rohan's struggles to the coping strategy that fits best.",
       leftItems: [
         "Feels left out and can't share his feelings with his friends",
         "Feels stressed out and can't sleep well before his presentation",
@@ -162,8 +163,8 @@ window.CONTENT = {
       type: "mcq-multiple",
       requiredCount: 2,
       lockOptionOrder: false,
-      scenario: "Noah has been struggling with mood swings after losing a football match and is worried about an upcoming science presentation.",
-      stem: "Which TWO statements explain why the 5-4-3-2-1 Grounding Exercise would help Noah feel calmer before his presentation?",
+      scenario: "Rohan has been struggling with mood swings after losing a football match and is worried about an upcoming science presentation.",
+      stem: "Which TWO statements explain why the 5-4-3-2-1 Grounding Exercise would help Rohan feel calmer before his presentation?",
       options: [
         "It clears his mind by helping him forget what is stressing him.",
         "It gives his brain a structured way to slow down racing thoughts.",

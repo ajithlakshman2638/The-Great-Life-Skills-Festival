@@ -9,8 +9,8 @@
 
   App.CHARS = {
     principal: { name: 'Principal', gender: 'female', pitch: 0.95, rate: 0.93, img: 'Characters/principal.png', scene: 'Scenes/festival_entrance.jpg' },
-    parker: { name: 'Parker', gender: 'female', pitch: 1.2, rate: 1.0, img: 'Characters/parker.png', scene: 'Scenes/discovery_park.jpg', place: 'Discovery Park' },
-    noah:   { name: 'Noah', gender: 'male', pitch: 1.15, rate: 1.0,   img: 'Characters/noah.png', happy: 'Characters/noah_happy.png',   scene: 'Scenes/wellness_centre.jpg', place: 'Wellness Centre' },
+    parker: { name: 'Payal', gender: 'female', pitch: 1.2, rate: 1.0, img: 'Characters/parker.png', scene: 'Scenes/discovery_park.jpg', place: 'Discovery Park' },
+    noah:   { name: 'Rohan', gender: 'male', pitch: 1.15, rate: 1.0,   img: 'Characters/noah.png', happy: 'Characters/noah_happy.png',   scene: 'Scenes/wellness_centre.jpg', place: 'Wellness Centre' },
     ayaan:  { name: 'Ayaan', gender: 'male', pitch: 1.05, rate: 0.96,  img: 'Characters/ayaan.png',  scene: 'Scenes/media_centre.jpg', place: 'Media Centre' },
     ray:    { name: 'Ray', gender: 'male', pitch: 1.25, rate: 1.03,    img: 'Characters/ray.png', happy: 'Characters/ray_happy.png',    scene: 'Scenes/auditorium.jpg', place: 'Auditorium' },
     misha:  { name: 'Misha', gender: 'female', pitch: 1.1, rate: 1.02,  img: 'Characters/misha.png', happy: 'Characters/misha_happy.png',  scene: 'Scenes/drama_studio.jpg', place: 'Drama Studio' },
@@ -28,12 +28,12 @@
      ask  = short on-screen question (shortened from the signed-off stem, which stays in content.js)
      guide = what to do, in one short line */
   App.MISSIONS = [
-    { title: 'Skill Lens', char: 'parker', cta: 'Equip Lens', say: 'I click pictures of plants and insects every weekend!', ask: 'Which skill is Parker building through photography?', guide: 'Tap a lens to fit it on the camera.' },
-    { title: 'Contest Journey', char: 'parker', cta: 'Lock Journey', say: 'I want to enter a nature photography contest!', ask: 'In what order should Parker do these steps?', guide: 'Drag the tiles onto stones 1 to 4.' },
-    { title: 'Pack Your Future', char: 'parker', cta: 'Zip Backpack', say: 'I want my photography to shape my future.', ask: 'Which TWO actions would help Parker most?', guide: 'Tap TWO cards to pack them.' },
-    { title: 'Emotion Signal', char: 'noah', cta: 'Send Signal', say: 'We lost our match… and I snapped at my family.', ask: 'What does this tell Noah about his emotional fitness?', guide: 'Tap ONE signal light to switch it on.' },
+    { title: 'Skill Lens', char: 'parker', cta: 'Equip Lens', say: 'I click pictures of plants and insects every weekend!', ask: 'Which skill is Payal building through photography?', guide: 'Tap a lens to fit it on the camera.' },
+    { title: 'Contest Journey', char: 'parker', cta: 'Lock Journey', say: 'I want to enter a nature photography contest!', ask: 'In what order should Payal do these steps?', guide: 'Drag the tiles onto stones 1 to 4.' },
+    { title: 'Pack Your Future', char: 'parker', cta: 'Zip Backpack', say: 'I want my photography to shape my future.', ask: 'Which TWO actions would help Payal most?', guide: 'Tap TWO cards to pack them.' },
+    { title: 'Emotion Signal', char: 'noah', cta: 'Send Signal', say: 'We lost our match… and I snapped at my family.', ask: 'What does this tell Rohan about his emotional fitness?', guide: 'Tap ONE signal light to switch it on.' },
     { title: 'Wellness Stations', char: 'noah', cta: 'Send to Stations', say: 'So many feelings at once. I need help coping!', ask: 'Which coping strategy fits each struggle best?', guide: 'Drag each struggle to a station.' },
-    { title: 'Calm Machine', char: 'noah', cta: 'Power Up', say: 'I’ll try the 5-4-3-2-1 Grounding Exercise before my presentation.', ask: 'Which TWO reasons explain why it will calm Noah?', guide: 'Tap TWO power cells to install them.' },
+    { title: 'Calm Machine', char: 'noah', cta: 'Power Up', say: 'I’ll try the 5-4-3-2-1 Grounding Exercise before my presentation.', ask: 'Which TWO reasons explain why it will calm Rohan?', guide: 'Tap TWO power cells to install them.' },
     { title: 'Missing Evidence', char: 'ayaan', cta: 'Flag Evidence', say: 'This article says apples boost memory, but it has no date!', ask: 'Which reliability criterion is broken when there is no date?', guide: 'Move the magnifier and tap ONE glowing spot.' },
     { title: 'Blogger Investigation', char: 'ayaan', cta: 'Run Tool', say: 'A wellness blogger wrote this article.', ask: 'Which REAL-method step checks the source?', guide: 'Tap ONE browser tool.' },
     { title: 'Viral Rumour', char: 'ayaan', cta: 'Approve Stamp', say: 'Thousands of people shared it, so it must be true… right?', ask: 'What is wrong with trusting it because it is widely shared?', guide: 'Tap ONE stamp.' },
